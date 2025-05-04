@@ -6,8 +6,8 @@ from datetime import datetime
 class SocialPostDocument:
     """Handles Elasticsearch operations for social post documents."""
 
-    def __init__(self, commons: Commons, req) -> None:
-        self.commons = commons
+    def __init__(self, req) -> None:
+        self.commons = Commons()
         self.req = req
         self.doc_type = "post"
 
@@ -48,9 +48,9 @@ class SocialPostDocument:
         )
         return put_resp.json(), put_resp.status_code
 
-    def search_by_keyword(self, keyword: str) -> str:
+    def search_by_keyword_online(self, keyword: str) -> str:
         """Search social posts by text keyword."""
-        return json.dumps({
+        query_body = json.dumps({
             "query": {
                 "match": {
                     "text": keyword
@@ -60,5 +60,36 @@ class SocialPostDocument:
                 "timestamp", "source", "created_at", "account_id",
                 "account_username", "account_acct", "text"
             ],
-            "sort": [{"timestamp": {"order": "desc"}}]
+            "sort": [{"created_at": {"order": "desc"}}]
         })
+
+        return requests.post(
+            f"{self.commons.config('ES_URL')}/{self.commons.config('ES_DATABASE')}/_search",
+            verify=False,
+            auth=self.commons.auth(),
+            headers={'Content-Type': 'application/json'},
+            data=query_body
+        )
+
+    def search_by_keyword_test(self, keyword: str) -> str:
+        """Search social posts by text keyword."""
+        query_body = json.dumps({
+            "query": {
+                "match": {
+                    "text": keyword
+                }
+            },
+            "_source": [
+                "timestamp", "source", "created_at", "account_id",
+                "account_username", "account_acct", "text"
+            ],
+            "sort": [{"created_at": {"order": "desc"}}]
+        })
+
+        return requests.post(
+            f"{self.commons.config('ES_URL')}/{self.commons.config('ES_DATABASE')}/_search",
+            verify=False,
+            auth=self.commons.auth(),
+            headers={'Content-Type': 'application/json'},
+            data=query_body
+        )

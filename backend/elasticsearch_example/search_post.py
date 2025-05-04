@@ -7,22 +7,9 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 if __name__ == "__main__":
     # 测试 keyword 查询
-    commons = Commons()
-    fake_request = None  # search_by_keyword 不用 request
-    doc = SocialPostDocument(commons, fake_request)
+    response = SocialPostDocument(None).search_by_keyword_test("morning")
 
-    # 构造查询 JSON 并发送请求
-    keyword = "social"
-    query_body = doc.search_by_keyword(keyword)
-
-    response = requests.post(
-        f"{commons.config('ES_URL')}/{commons.config('ES_DATABASE')}/_search",
-        verify=False,
-        auth=commons.auth(),
-        headers={'Content-Type': 'application/json'},
-        data=query_body
-    )
-
+    # 查询数据
     print("Search response:")
     print(json.dumps(response.json(), indent=2))
     print("Status code:", response.status_code)
