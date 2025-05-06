@@ -1,3 +1,13 @@
+# ===================================================
+# Team Number: 96
+# Team Members: Student ID
+#   - Dongqiao He : 1373829
+#   - Muhan Chu : 1346862
+#   - Haoran Guo : 1346476
+#   - Hao Tian : 1342982
+#   - Qiurong Li : 1383954
+# ===================================================
+
 import json
 import requests
 from datetime import datetime
@@ -42,9 +52,11 @@ def save_max_id(new_max_id):
 
 # === Main Workflow ===
 def main():
+    
+     # get the max post id for previously collected data from the index state-store to continue collecting data
     max_id = get_last_max_id()
     stop = False
-    pages = 5
+    pages = 5   # 5 pages of data each time
     bulk_lines = []
 
     for _ in range(pages):
@@ -64,10 +76,11 @@ def main():
         for post in posts:
             try:
                 created = datetime.fromisoformat(post["created_at"].replace("Z", "+00:00"))
-                if created.year < 2022:
+                if created.year < 2022:  #only collect posts created after 2022
                     stop = True
                     break
                 
+                # analyse the post and its sentiment score using textblob
                 raw_html = post.get("content", "")
                 text = BeautifulSoup(raw_html, "html.parser").get_text()
                 sentiment = TextBlob(text).sentiment
@@ -95,7 +108,8 @@ def main():
 
         if stop:
             break
-
+        
+        # save the last post id to the index state-store to keep track of the retrived data
         max_id = int(posts[-1]["id"]) - 1
         save_max_id(max_id)
         time.sleep(1)
