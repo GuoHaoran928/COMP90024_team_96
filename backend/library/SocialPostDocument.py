@@ -79,10 +79,6 @@ class SocialPostDocument:
                     "text": keyword
                 }
             },
-            "_source": [
-                "timestamp", "source", "created_at", "account_id",
-                "account_username", "account_acct", "text"
-            ],
             "sort": [{"created_at": {"order": "desc"}}]
         })
 

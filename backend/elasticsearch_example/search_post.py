@@ -7,7 +7,7 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 if __name__ == "__main__":
     # 测试 keyword 查询
-    response = SocialPostDocument(None).search_by_keyword_test("morning")
+    response = SocialPostDocument(None).search_by_keyword_test("m orning")
 
     # 查询数据
     print("Search response:")
