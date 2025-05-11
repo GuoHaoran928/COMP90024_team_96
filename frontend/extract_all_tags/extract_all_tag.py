@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 from elasticsearch import Elasticsearch
 from elasticsearch.helpers import scan
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+from flask import jsonify, Request
 
 stop_words = ENGLISH_STOP_WORDS
 
@@ -29,10 +30,10 @@ def add_time_features(df, time_col='created_at'):
     df['year'] = df[time_col].dt.year
     return df
 
-def main(context): 
+def main():
     try:
         es = Elasticsearch(
-            ["http://elasticsearch-master.elastic.svc.cluster.local:9200"],
+            ["https://elasticsearch-master.elastic.svc.cluster.local:9200"],
             basic_auth=("elastic", "elastic"),
             verify_certs=False
         )
@@ -41,21 +42,27 @@ def main(context):
         docs = [r["_source"] for r in results]
 
         if not docs:
-            return json.dumps({"message": "No documents found."})
+            return jsonify({"message": "No documents found."})
 
         df = pd.DataFrame(docs)
 
-        if not all(col in df.columns for col in ["created_at", "sentiment", "text", "tags"]):
-            return json.dumps({"error": "Missing required fields in documents."})
+        required = ["created_at", "sentiment", "text", "tags"]
+        if not all(col in df.columns for col in required):
+            return jsonify({"error": "Missing required fields in documents."})
 
-        df = df[["created_at", "sentiment", "text", "tags"]].copy()
+        df = df[required].copy()
         df["text_cleaned"] = df["text"].apply(clean_text)
+
         df = add_time_features(df)
+
         df["tags"] = df["tags"].apply(lambda x: x if isinstance(x, list) else [])
         df = df[df["tags"].apply(len) > 0].explode("tags").reset_index(drop=True)
         df["tag_name"] = df["tags"].apply(lambda t: t.get("name") if isinstance(t, dict) else t)
 
-        return df.head(5).to_json(orient="records")
+        return jsonify(json.loads(df.head(5).to_json(orient="records")))
 
     except Exception as e:
-        return json.dumps({"error": str(e)})
+        import traceback
+        tb = traceback.format_exc()
+        print(tb)
+        return jsonify({"error": str(e), "trace": tb})

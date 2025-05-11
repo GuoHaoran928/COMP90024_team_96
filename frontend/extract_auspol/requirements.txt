@@ -1,5 +1,5 @@
 pandas
-elasticsearch
 beautifulsoup4
 scikit-learn
 flask
+elasticsearch
