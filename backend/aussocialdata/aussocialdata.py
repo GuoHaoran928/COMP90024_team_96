@@ -109,7 +109,7 @@ def main():
                 # Build the document to be indexed in Elasticsearch
                 doc = {
                     "timestamp": datetime.utcnow().isoformat(),
-                    "source": "https://mastodon.au",
+                    "source": "https://aus.social",
                     "id": post.get("id"),
                     "created_at": post["created_at"],
                     "account_id": post["account"]["id"],
