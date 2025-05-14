@@ -1,6 +1,6 @@
 # Mastodondata Index Mapping
 
-This document describes the Elasticsearch index mapping and configuration used for storing post data harvested from Mastodon.
+This document describes the Elasticsearch index mapping and configuration used for storing post data harvested from mastodon.au.
 
 ---
 
