@@ -95,9 +95,9 @@ def main():
 
         for post in posts:
             try:
-                # Skip posts older than 2022
+                # Skip posts older than 2010
                 created = datetime.fromisoformat(post["created_at"].replace("Z", "+00:00"))
-                if created.year < 2022:
+                if created.year < 2010:
                     stop = True
                     break
 
