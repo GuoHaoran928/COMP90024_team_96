@@ -1,0 +1,26 @@
+fission fn delete --name elastic-fn
+fission pkg delete --name elastic-pkg
+
+
+
+
+其实就是多加了configmap:
+fission package create --env python --src main.py --name elastic-pkg
+fission function create \
+  --name elastic-fn \
+  --env python \
+  --pkg elastic-pkg \
+  --entrypoint "main.handler" \
+  --configmap elastic-config
+
+更新的，不用管。
+fission package update --env python --src main.py --name elastic-pkg
+fission function update \
+  --name elastic-fn \
+  --env python \
+  --pkg elastic-pkg \
+  --entrypoint "main.handler" \
+  --configmap elastic-config
+
+fission fn test --name elastic-fn
+
