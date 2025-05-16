@@ -1,0 +1,79 @@
+If it already exists before deployment:
+ 1. Delete HTTPTrigger
+fission httptrigger delete --name extract-auspol-trigger
+fission httptrigger delete --name extract-all-tags-trigger
+
+ 2. Delete Function
+fission function delete --name extract-auspol-fn
+fission function delete --name extract-all-tags-fn
+
+ 3. Delete Package
+fission package delete --name extract-auspol-pkg
+fission package delete --name extract-all-tags-pkg
+
+
+Package the file into a zip file:
+cd frontend/extract_auspol
+zip -r extract-auspol-src.zip \
+  extract_auspol_tag.py \
+  requirements.txt \
+  build.sh
+
+cd frontend/extract_all_tags
+zip -r extract-all-tags-src.zip \
+  extract_all_tag.py \
+  requirements.txt \
+  build.sh
+
+
+Deployment process:
+1. Create Package
+fission package create \
+  --name extract-auspol-pkg \
+  --env python39x \
+  --sourcearchive ./extract-auspol-src.zip \
+  --buildcmd "./build.sh"
+
+fission package create \
+  --name extract-all-tags-pkg \
+  --env python39x \
+  --sourcearchive ./extract-all-tags-src.zip \
+  --buildcmd "./build.sh"
+
+ fission pkg list
+Check the package status. If succeeded, continue:
+
+2. Create Function
+fission function create \
+  --name extract-auspol-fn \
+  --pkg extract-auspol-pkg \
+  --entrypoint "extract_auspol_data.main" \
+  --env python39x
+
+fission function create \
+  --name extract-all-tags-fn \
+  --pkg extract-all-tags-pkg \
+  --entrypoint "extract_all_tag.main" \
+  --env python39x
+
+3. Create HTTPTrigger
+fission httptrigger create \
+  --name extract-auspol-trigger \
+  --method POST \
+  --url /api/extract-auspol \
+  --function extract-auspol-fn \
+  --createingress \
+  --ingressrule '*=/api/extract-auspol'
+
+fission httptrigger create \
+  --name extract-all-tags-trigger \
+  --method POST \
+  --url /api/extract-all-tags \
+  --function extract-all-tags-fn \
+  --createingress \
+  --ingressrule '*=/api/extract-all-tags'
+
+
+Test：
+fission fn test --name xxxxxxxxxx
+fission fn test --name extract-all-tags-fn --method POST -b '{"action": "year", "top_n": 5}'    
