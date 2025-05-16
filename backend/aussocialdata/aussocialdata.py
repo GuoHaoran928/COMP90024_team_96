@@ -15,11 +15,20 @@ from datetime import datetime
 from textblob import TextBlob
 from bs4 import BeautifulSoup
 from requests.auth import HTTPBasicAuth
-import time
+
 
 # === Elasticsearch Configuration ===
-ES_BASE = "https://elasticsearch-master.elastic.svc.cluster.local:9200"  # Elasticsearch base URL (inside K8s)
-AUTH = HTTPBasicAuth("elastic", "elastic")  # Basic authentication credentials
+
+# read crerdentials from configmap
+def read_config(key):
+    try:
+        with open(f"/configs/default/elastic-config/{key}", "r") as f:
+            return f.read().strip()
+    except:
+        return None
+    
+ES_BASE = read_config("ES_URL") # Elasticsearch base URL (inside K8s)
+AUTH = HTTPBasicAuth(read_config("ES_USERNAME"), read_config("ES_PASSWORD"))
 DATA_INDEX = "aussocialdata"  # Index to store Mastodon post data
 STATE_INDEX = "state-store"  # Index to track the latest retrieved post ID
 STATE_DOC_ID = "aussocial-max-id"  # Document ID for storing max_id in state-store
@@ -59,7 +68,6 @@ def save_max_id(new_max_id):
         print(f"Error saving max_id: {e}")
 
 
-
 # === Main Data Collection Workflow ===
 
 def main():
@@ -77,7 +85,6 @@ def main():
       
     for _ in range(pages):
         
-        # url = "https://mastodon.au/api/v1/timelines/public?local=true&limit=40"
         url =  "https://aus.social/api/v1/timelines/public?local=true&limit=40"
         
         if max_id:
