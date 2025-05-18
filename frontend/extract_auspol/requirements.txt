@@ -1,5 +1,6 @@
-pandas
-beautifulsoup4
-scikit-learn
+pandas==2.2.3
+elasticsearch==8.13.0
+scikit-learn==1.6.1
+beautifulsoup4==4.13.4
+html5lib
 flask
-elasticsearch
