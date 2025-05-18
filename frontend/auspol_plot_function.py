@@ -1,3 +1,13 @@
+# ===================================================
+# Team Number: 96
+# Team Members: Student ID
+#   - Dongqiao He : 1373829
+#   - Muhan Chu : 1346862
+#   - Haoran Guo : 1346476
+#   - Hao Tian : 1342982
+#   - Qiurong Li : 1383954
+# ===================================================
+
 # All plotting routines are organized into reusable functions for clarity and maintainability.
 ## Encapsulate the visualization function used in auspol_tag_analysis.ipynb
 import requests
@@ -7,6 +17,7 @@ import seaborn as sns
 import matplotlib.dates as mdates
 import numpy as np
 
+# hourly sentiment visualization about australia potilics post
 def plot_sentiment_by_hour(url):
     payload = {"action": "hour", "top_n": 24}
     response = requests.post(url, json=payload)
@@ -36,7 +47,8 @@ def plot_sentiment_by_hour(url):
     plt.tight_layout()
     plt.show()
 
-def plot_sentiment_by_weekday(url):
+# each weekday sentiment visualization about australia potilics post
+def plot_sentiment_by_weekday(url): 
     payload = {"action": "weekday", "top_n": 7}
     response = requests.post(url, json=payload)
     df = pd.DataFrame(response.json()["result"])
@@ -58,6 +70,7 @@ def plot_sentiment_by_weekday(url):
     plt.tight_layout()
     plt.show()
 
+# histgram ditribution about 1000 australia potilics post
 def plot_sentiment_distribution(url):
     payload = {"action": "date", "top_n": 1000} 
     response = requests.post(url, json=payload)
@@ -82,6 +95,7 @@ def plot_sentiment_boxplot(url):
     plt.tight_layout()
     plt.show()
 
+# Monthly sentiment visualization about australia potilics post
 def plot_sentiment_by_month(url):
     payload = {"action": "month", "top_n": 12}
     response = requests.post(url, json=payload)
@@ -103,6 +117,7 @@ def plot_sentiment_by_month(url):
     plt.tight_layout()
     plt.show()
 
+# top 10 date sentiment visualization about australia potilics post
 def plot_top10_best_days(url):
     payload = {"action": "date", "top_n": 10}
     response = requests.post(url, json=payload)
@@ -126,7 +141,8 @@ def plot_top10_best_days(url):
     plt.xticks(rotation=45)
     plt.tight_layout()
     plt.show()
-    
+
+# top 10 date jump sentiment visualization about australia potilics post
 def plot_top10_sentiment_jumps(url):
     payload = {"action": "date", "top_n": 1000}
     response = requests.post(url, json=payload)
@@ -149,7 +165,8 @@ def plot_top10_sentiment_jumps(url):
     plt.yticks(fontsize=11)
     plt.tight_layout()
     plt.show()
-    
+
+# sentiment visualization about rolling averge for australia potilics post
 def plot_sentiment_rolling_avg(url, window=7):
     payload = {"action": "date", "top_n": 1000}
     response = requests.post(url, json=payload)
