@@ -49,12 +49,16 @@ fission function create \
   --pkg extract-auspol-pkg \
   --entrypoint "extract_auspol_data.main" \
   --env python39x
+  --configmap elastic-config
+
 
 fission function create \
   --name extract-all-tags-fn \
   --pkg extract-all-tags-pkg \
   --entrypoint "extract_all_tag.main" \
   --env python39x
+  --configmap elastic-config
+
 
 3. Create HTTPTrigger
 fission httptrigger create \
