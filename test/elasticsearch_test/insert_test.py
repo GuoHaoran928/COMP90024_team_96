@@ -12,10 +12,11 @@ from types import SimpleNamespace
 from backend.library.SocialPostDocument import SocialPostDocument
 import urllib3
 
+# Disable SSL warning messages
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-
 if __name__ == "__main__":
+    # Mock request data
     doc_json = SimpleNamespace(
         headers = {
             "X-Fission-Params-Postid": "1234"
@@ -29,8 +30,11 @@ if __name__ == "__main__":
             "text": "This is a test social post12345."
         }
     )
+
+    # Insert the post into the database
     response, status = SocialPostDocument(doc_json).put()
+
+    # Print result
     print("Insert response:")
     print(response)
     print("Status code:", status)
-
