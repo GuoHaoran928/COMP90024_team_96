@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: elastic-config
+  namespace: default
+data:
+  ES_URL: https://elasticsearch-master.elastic.svc.cluster.local:9200
+  ES_DATABASE: mastodondata
+  ES_USERNAME: elastic
+  ES_PASSWORD: elastic

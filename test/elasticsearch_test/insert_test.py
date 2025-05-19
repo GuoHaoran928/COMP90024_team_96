@@ -1,16 +1,21 @@
-from flask import Request
+# ===================================================
+# Team Number: 96
+# Team Members: Student ID
+#   - Dongqiao He : 1373829
+#   - Muhan Chu : 1346862
+#   - Haoran Guo : 1346476
+#   - Hao Tian : 1342982
+#   - Qiurong Li : 1383954
+# ===================================================
+
 from types import SimpleNamespace
 from backend.library.SocialPostDocument import SocialPostDocument
-from backend.library.Commons import Commons
 import urllib3
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-# 构造模拟 request 对象
 
 if __name__ == "__main__":
-    # 测试插入方法
-
     doc_json = SimpleNamespace(
         headers = {
             "X-Fission-Params-Postid": "1234"
@@ -25,7 +30,6 @@ if __name__ == "__main__":
         }
     )
     response, status = SocialPostDocument(doc_json).put()
-
     print("Insert response:")
     print(response)
     print("Status code:", status)
